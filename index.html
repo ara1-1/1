@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sectores de la Economía — Página Didáctica con Audio</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 40px;
+    background: #eef2f3;
+    line-height: 1.8;
+  }
+
+  h1 { margin-bottom: 20px; }
+
+  .sentence-box {
+    display: block;
+    margin: 14px 0;
+    padding: 14px 18px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 0 6px #0002;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .word {
+    color: #1976d2;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+    position: relative;
+  }
+
+  .tooltip-box {
+    display: none;
+    position: absolute;
+    background: #4a90e2;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 16px;
+    top: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 300px;
+    box-shadow: 0 6px 14px #0004;
+    z-index: 10;
+  }
+
+  .tooltip-box.show { display: block; }
+
+  .tooltip-box::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 12px;
+    border-style: solid;
+    border-color: transparent transparent #4a90e2 transparent;
+  }
+
+  #playAllBtn, #restartBtn {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px #0003;
+  }
+
+  #restartBtn {
+    background: #d9534f;
+    margin-left: 10px;
+  }
+
+  #controlsPanel {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #0002;
+    margin-bottom: 25px;
+  }
+
+  #controlsPanel label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+  }
+
+  #controlsPanel input[type=range] {
+    width: 100%;
+  }
+
+  #voiceSelect {
+    width: 100%;
+    padding: 8px;
+    font-size: 16px;
+  }
+
+  .btn-small {
+    margin-top: 10px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #4a90e2;
+    color: white;
+    font-size: 14px;
+    box-shadow: 0 3px 8px #0003;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Sectores de la Economía — Página Didáctica con Audio</h1>
+
+<div id="controlsPanel">
+
+  <label>🎤 Voz</label>
+  <select id="voiceSelect"></select>
+
+  <label>⚡ Velocidad</label>
+  <input type="range" id="speedControl" min="0.5" max="1.5" step="0.1">
+
+  <label>🎶 Tono</label>
+  <input type="range" id="pitchControl" min="0.5" max="2" step="0.1">
+
+  <button id="pauseBtn" class="btn-small">⏸ Pausar</button>
+  <button id="repeatBtn" class="btn-small">🔁 Repetir</button>
+
+</div>
+
+<button id="playAllBtn">▶ Reproducir Todo</button>
+<button id="restartBtn">⏮ Reiniciar Todo</button>
+
+<p>Tocá cada bloque para escuchar la explicación. Tocá las palabras resaltadas para ver su significado.</p>
+
+<div id="sentences">
+
+  <!-- INTRODUCCIÓN -->
+  <div class="sentence-box" 
+       data-audio="Los sectores de la economía son grupos de actividades productivas que organizan cómo una sociedad obtiene, transforma y distribuye bienes y servicios.">
+       
+    <strong>¿Qué son los sectores de la economía?</strong><br>
+    Los sectores de la economía son grupos de 
+    <span class="word" data-audio="Acciones que generan bienes o servicios dentro de la economía.">
+      actividades productivas
+      <div class="tooltip-box">Acciones que generan bienes o servicios dentro de la economía.</div>
+    </span>
+    que 
+    <span class="word" data-audio="Ordenan y distribuyen tareas para que algo funcione correctamente.">
+      organizan
+      <div class="tooltip-box">Ordenan y distribuyen tareas para que algo funcione correctamente.</div>
+    </span>
+    cómo una 
+    <span class="word" data-audio="Conjunto de personas que viven y trabajan en un mismo lugar compartiendo normas y actividades.">
+      sociedad
+      <div class="tooltip-box">Conjunto de personas que viven y trabajan en un mismo lugar.</div>
+    </span>
+    obtiene, transforma y distribuye bienes y servicios.
+  </div>
+
+  <!-- SECTOR PRIMARIO -->
+  <div class="sentence-box" 
+       data-audio="El sector primario incluye actividades que obtienen recursos directamente de la naturaleza, como la agricultura, la ganadería, la pesca y la minería.">
+       
+    <strong>Sector Primario</strong><br>
+    El sector primario incluye 
+    <span class="word" data-audio="Acciones realizadas por personas o empresas para lograr un objetivo.">
+      actividades
+      <div class="tooltip-box">Acciones realizadas para lograr un objetivo.</div>
+    </span>
+    que obtienen 
+    <span class="word" data-audio="Elementos que se utilizan para producir bienes o servicios.">
+      recursos
+      <div class="tooltip-box">Elementos usados para producir bienes o servicios.</div>
+    </span>
+    directamente de la naturaleza, como la agricultura, la ganadería, la pesca y la minería.
+  </div>
+
+  <!-- SECTOR SECUNDARIO -->
+  <div class="sentence-box" 
+       data-audio="El sector secundario transforma materias primas en productos elaborados o industriales. Incluye actividades como la construcción, la metalurgia, la industria textil y la fabricación de alimentos.">
+       
+    <strong>Sector Secundario</strong><br>
+    El sector secundario transforma 
+    <span class="word" data-audio="Recursos naturales que se usan para fabricar productos.">
+      materias primas
+      <div class="tooltip-box">Recursos naturales usados para fabricar productos.</div>
+    </span>
+    en productos elaborados o industriales. Incluye 
+    <span class="word" data-audio="Acciones realizadas por personas o empresas para lograr un objetivo.">
+      actividades
+      <div class="tooltip-box">Acciones realizadas para lograr un objetivo.</div>
+    </span>
+    como la construcción, la metalurgia, la industria textil y la fabricación de alimentos.
+  </div>
+
+  <!-- SECTOR TERCIARIO -->
+  <div class="sentence-box" 
+       data-audio="El sector terciario ofrece servicios a la población y a las empresas. Incluye el comercio, el transporte, la educación, la salud, el turismo y las comunicaciones.">
+       
+    <strong>Sector Terciario</strong><br>
+    El sector terciario ofrece servicios a la población y a las empresas. Incluye el comercio, el transporte, la educación, la salud, el turismo y las comunicaciones.
+  </div>
+
+  <!-- IMPORTANCIA -->
+  <div class="sentence-box" 
+       data-audio="Los tres sectores trabajan juntos para que la economía funcione. Cada uno cumple un rol fundamental en la producción, distribución y consumo de bienes y servicios.">
+       
+    <strong>Importancia de los Sectores Económicos</strong><br>
+    Los tres sectores trabajan juntos para que la economía funcione. Cada uno cumple un rol fundamental en la producción, distribución y consumo de bienes y servicios.
+  </div>
+
+</div>
+
+<script>
+/* ---------------------------
+   VOCES ARGENTINAS
+---------------------------- */
+
+let voices = [];
+let lastSentence = "";
+let isPaused = false;
+
+function loadVoices() {
+  voices = speechSynthesis.getVoices()
+    .filter(v =>
+      v.lang === "es-AR" ||
+      v.name.includes("Google español de Argentina") ||
+      v.name.includes("Google español latinoamericano")
+    );
+
+  const select = document.getElementById("voiceSelect");
+  select.innerHTML = "";
+
+  voices.forEach((voice, i) => {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = voice.name + " (" + voice.lang + ")";
+    select.appendChild(option);
+  });
+
+  if (localStorage.voiceIndex) {
+    select.value = localStorage.voiceIndex;
+  }
+}
+
+speechSynthesis.onvoiceschanged = loadVoices;
+
+function playAudio(text, callback = null) {
+  lastSentence = text;
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.voice = voices[document.getElementById("voiceSelect").value];
+  utter.rate = document.getElementById("speedControl").value;
+  utter.pitch = document.getElementById("pitchControl").value;
+
+  if (callback) utter.onend = callback;
+
+  speechSynthesis.speak(utter);
+}
+
+/* ---------------------------
+   TOOLTIP SOLO EN PALABRAS
+---------------------------- */
+
+document.querySelectorAll(".word").forEach(word => {
+  word.addEventListener("click", function(e) {
+    e.stopPropagation();
+
+    document.querySelectorAll(".tooltip-box").forEach(box => box.classList.remove("show"));
+
+    const box = this.querySelector(".tooltip-box");
+    box.classList.toggle("show");
+
+    playAudio(this.getAttribute("data-audio"));
+  });
+});
+
+/* ---------------------------
+   CERRAR TOOLTIP AL HACER CLIC FUERA
+---------------------------- */
+
+document.addEventListener("click", function() {
+  document.querySelectorAll(".tooltip-box").forEach(box => box.classList.remove("show"));
+});
+
+/* ---------------------------
+   PLAY ALL + REINICIO
+---------------------------- */
+
+let playAllIndex = 0;
+let playAllRunning = false;
+
+document.getElementById("playAllBtn").addEventListener("click", function() {
+  const boxes = Array.from(document.querySelectorAll(".sentence-box"));
+  playAllIndex = 0;
+  playAllRunning = true;
+
+  function playNext() {
+    if (!playAllRunning) return;
+    if (playAllIndex >= boxes.length) {
+      playAllRunning = false;
+      return;
+    }
+
+    playAudio(boxes[playAllIndex].getAttribute("data-audio"), () => {
+      playAllIndex++;
+      playNext();
+    });
+  }
+
+  playNext();
+});
+
+document.getElementById("restartBtn").addEventListener("click", function() {
+  speechSynthesis.cancel();
+  playAllIndex = 0;
+  playAllRunning = false;
+});
+
+/* ---------------------------
+   AUDIO DE CADA CAJA (CORREGIDO)
+---------------------------- */
+
+document.querySelectorAll(".sentence-box").forEach(box => {
+  box.addEventListener("click", function() {
+    speechSynthesis.cancel();
+    playAllRunning = false;
+
+    setTimeout(() => {
+      playAudio(this.getAttribute("data-audio"));
+    }, 100);
+  });
+});
+
+/* ---------------------------
+   PAUSA / CONTINUAR
+---------------------------- */
+
+document.getElementById("pauseBtn").addEventListener("click", () => {
+  if (!isPaused) {
+    speechSynthesis.pause();
+    isPaused = true;
+    pauseBtn.textContent = "▶ Reanudar";
+  } else {
+    speechSynthesis.resume();
+    isPaused = false;
+    pauseBtn.textContent = "⏸ Pausar";
+  }
+});
+
+/* ---------------------------
+   REPETIR
+---------------------------- */
+
+document.getElementById("repeatBtn").addEventListener("click", () => {
+  if (lastSentence) playAudio(lastSentence);
+});
+</script>
+
+</body>
+</html>
